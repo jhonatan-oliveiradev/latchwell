@@ -1,0 +1,6 @@
+{
+  "identifier": "preview-window",
+  "description": "Local preview can request only a built-in fictional scenario.",
+  "windows": ["main"],
+  "permissions": ["allow-run-fixture"]
+}

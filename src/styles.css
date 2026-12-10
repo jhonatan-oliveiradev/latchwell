@@ -1,0 +1,32 @@
+:root { color-scheme: dark; --bg:#0c100e; --surface:#141b17; --rule:#2b3930; --control:#607568; --text:#eef4ee; --muted:#a0aea4; --mint:#b9f3a6; color:var(--text); background:var(--bg); font-family:"Segoe UI",sans-serif; }
+* { box-sizing:border-box; }
+body { margin:0; }
+.shell { max-width:1040px; margin:auto; padding:34px clamp(20px,5vw,56px); }
+.bar { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-bottom:18px; border-bottom:1px solid var(--rule); }
+.brand { display:flex; gap:11px; align-items:center; font-size:22px; letter-spacing:-.035em; }
+.brand svg { color:var(--mint); }
+.label { font:600 11px/1.5 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.14em; color:var(--muted); }
+.accent { color:var(--mint); }
+.main { padding:clamp(29px,7vh,62px) 0 18px; }
+h1,h2,p { margin:0; }
+h1 { font-size:clamp(42px,7vw,78px); letter-spacing:-.07em; line-height:1.12; margin:12px 0; }
+.lede { line-height:1.6; color:var(--muted); max-width:52ch; }
+.panel { display:grid; grid-template-columns:minmax(170px,1fr) auto; gap:12px; width:min(100%,560px); margin:30px 0 16px; padding:21px; border:1px solid var(--rule); border-radius:12px; background:var(--surface); }
+.panel label,.panel .status { grid-column:1/-1; }
+.panel label { font-weight:650; }
+.status,.foot,dialog p:not(.label) { font-size:14px; line-height:1.5; color:var(--muted); }
+select,button { min-height:44px; background:var(--surface); border:1px solid var(--control); border-radius:8px; color:var(--text); font:inherit; padding:0 13px; }
+button { cursor:pointer; font-weight:650; }
+.primary { color:var(--bg); background:var(--mint); border-color:var(--mint); }
+button:disabled,select:disabled { cursor:wait; opacity:.65; }
+:focus-visible { outline:2px solid var(--mint); outline-offset:3px; }
+dialog { width:min(450px,calc(100% - 36px)); max-height:calc(100% - 36px); overflow:auto; padding:0; color:var(--text); border:1px solid var(--control); border-radius:13px; background:var(--surface); }
+dialog::backdrop { background:rgb(4 8 6 / .76); }
+.dialog-body { padding:24px; }
+dialog h2 { font-size:28px; margin:8px 0 16px; letter-spacing:-.035em; }
+dl { margin:0 0 18px; }
+dl div { display:grid; gap:4px; padding:9px 0; border-bottom:1px solid var(--rule); }
+dt { color:var(--muted); font-size:12px; }
+dd { margin:0; overflow-wrap:anywhere; }
+.origin { font:650 17px/1.6 ui-monospace,monospace; }
+.actions { margin-top:20px; display:flex; gap:9px; justify-content:flex-end; flex-wrap:wrap; }
