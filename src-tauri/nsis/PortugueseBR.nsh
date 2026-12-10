@@ -1,4 +1,4 @@
-; Tauri CLI v2.13.0 PortugueseBR strings, adapted under MIT/Apache-2.0.
+; Tauri CLI v2.13.0 PortugueseBR strings, adapted under the MIT License (see LICENSE-tauri.txt).
 ; Source: tauri-apps/tauri, crates/tauri-bundler/src/bundle/windows/nsis/languages/PortugueseBR.nsh.
 ; This file is included after MUI_LANGUAGE for all three locales.
 ; Keep the built-in locale IDs and code pages so OS suggestion and registry are unchanged.
