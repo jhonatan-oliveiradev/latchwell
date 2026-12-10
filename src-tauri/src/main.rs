@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod prompt_policy;
+mod startup_language;
 
 use prompt_policy::{suggest, Event, LoginSignal, SavedMatch, Suggestion};
 
@@ -66,9 +67,17 @@ fn run_fixture(
     }))
 }
 
+#[tauri::command]
+fn startup_locale(window: tauri::WebviewWindow) -> Result<Option<&'static str>, &'static str> {
+    if window.label() != "main" {
+        return Err("Locale suggestion not available in this window.");
+    }
+    Ok(startup_language::suggested_language())
+}
+
 fn main() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![run_fixture])
+        .invoke_handler(tauri::generate_handler![run_fixture, startup_locale])
         .run(tauri::generate_context!())
         .expect("Could not start Latchwell.");
 }

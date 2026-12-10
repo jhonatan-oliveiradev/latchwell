@@ -35,3 +35,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Compile the native Tauri preview (no bundle)
         run: npm run desktop:check
+
+      - name: Validate the multilingual NSIS installer (no publish)
+        run: |
+          npm run desktop:installer-check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $setup = @(Get-ChildItem -Path 'src-tauri/target/debug/bundle/nsis' -Filter '*-setup.exe' -File)
+          if ($setup.Count -ne 1) { throw "Expected one NSIS installer, found $($setup.Count)." }

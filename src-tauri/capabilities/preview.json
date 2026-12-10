@@ -1,6 +1,11 @@
 {
   "identifier": "preview-window",
-  "description": "Local preview can request only a built-in fictional scenario.",
-  "windows": ["main"],
-  "permissions": ["allow-run-fixture"]
+  "description": "The local preview may request a fictional scenario and a supported UI language suggestion.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "allow-run-fixture",
+    "allow-startup-locale"
+  ]
 }

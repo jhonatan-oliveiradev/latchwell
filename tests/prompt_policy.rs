@@ -84,3 +84,24 @@ fn verified_change_for_the_same_saved_account_offers_update() {
         None
     );
 }
+
+#[path = "../src-tauri/src/startup_language.rs"]
+mod startup_language;
+
+#[test]
+fn maps_windows_display_language_families_with_no_unsupported_guess() {
+    use startup_language::language_for_win_id;
+    assert_eq!(language_for_win_id(0x0809), Some("en"));
+    assert_eq!(language_for_win_id(0x0416), Some("pt-BR"));
+    assert_eq!(language_for_win_id(0x0816), Some("pt-BR"));
+    assert_eq!(language_for_win_id(0x080a), Some("es"));
+    assert_eq!(language_for_win_id(0x0411), None);
+}
+
+#[test]
+fn native_language_suggestion_never_exposes_raw_os_values() {
+    assert!(matches!(
+        startup_language::suggested_language(),
+        None | Some("en" | "pt-BR" | "es")
+    ));
+}

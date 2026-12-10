@@ -19,10 +19,14 @@ Choose a fictional scenario and select **Run scenario**. A confirmed sign-in on 
     ./prompt-policy-tests.exe
     npm run desktop:check
 
-Run the generated policy test executable after compiling it. GitHub Actions runs these checks on Windows without bundling or publishing an installer.
+Run the generated policy test executable after compiling it. GitHub Actions runs these checks on Windows and assembles an unsigned NSIS installer for validation without publishing it.
+
+## Languages
+
+English is always available; Portuguese (Brazil) and Spanish are loaded from local packages when selected. Windows can suggest the language on first launch, and the NSIS installer has a separate language selector. See [language behavior](docs/languages.md).
 
 ## Privacy boundary and design
 
-[The save suggestion boundary](docs/save-sign-in.md) defines what this preview can and cannot do. It does not take screenshots, run OCR, monitor the keyboard or clipboard, observe other apps, receive real credentials, or store anything. The only application IPC command accepts a fixed list of scenario IDs in a single local window.
+[The save suggestion boundary](docs/save-sign-in.md) defines what this preview can and cannot do. It does not take screenshots, run OCR, monitor the keyboard or clipboard, observe other apps, receive real credentials, or store anything. One application IPC command accepts a fixed list of scenario IDs. The second returns only a supported UI language suggestion. Both are limited to the single local window.
 
 Visual tokens follow Latchwell’s dark identity. The public preview uses semantic native HTML controls; private shared UI source is not redistributed here. Reusable UI changes belong in the central design system through its approved distribution path, not in a local product fork.

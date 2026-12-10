@@ -12,12 +12,42 @@
   "app": {
     "withGlobalTauri": false,
     "windows": [
-      { "label": "main", "title": "Latchwell", "width": 1030, "height": 680, "minWidth": 620, "minHeight": 480, "devtools": false }
+      {
+        "label": "main",
+        "title": "Latchwell",
+        "width": 1030,
+        "height": 680,
+        "minWidth": 620,
+        "minHeight": 480,
+        "devtools": false
+      }
     ],
     "security": {
-      "capabilities": ["preview-window"],
+      "capabilities": [
+        "preview-window"
+      ],
       "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src ipc: http://ipc.localhost; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
     }
   },
-  "bundle": { "active": false, "icon": ["icons/icon.png", "icons/icon.ico"] }
+  "bundle": {
+    "active": false,
+    "icon": [
+      "icons/icon.png",
+      "icons/icon.ico"
+    ],
+    "targets": [
+      "nsis"
+    ],
+    "windows": {
+      "nsis": {
+        "languages": [
+          "English",
+          "PortugueseBR",
+          "Spanish"
+        ],
+        "displayLanguageSelector": true,
+        "installMode": "currentUser"
+      }
+    }
+  }
 }
