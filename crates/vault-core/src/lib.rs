@@ -115,3 +115,5 @@ pub fn open(passphrase: &str, envelope: &[u8]) -> Result<OpenedVault, VaultError
         .map_err(|_| VaultError::Authentication)?;
     Ok(OpenedVault(decrypted))
 }
+
+pub mod store;

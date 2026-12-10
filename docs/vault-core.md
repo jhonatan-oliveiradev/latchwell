@@ -1,7 +1,8 @@
 # Latchwell vault core experiment
 
 Status: foundation only. This standalone Rust crate is not linked into the desktop preview.
-There is no storage path, IPC command, browser connector, screen/clipboard access, or vault UI.
+The crate has experimental on-disk snapshots; there is no app storage path, IPC command,
+browser connector, screen/clipboard access, or vault UI.
 Use fictional data only; the format is experimental and carries no migration promise.
 
 ## Version 1 bytes
@@ -29,11 +30,28 @@ a defense against malware under the same account, page files or crash dumps, pro
 while unlocked, replacement by an older valid vault, or deletion. Size and format are visible;
 account fields are not in the header.
 
+## Local snapshot experiment
+
+The trusted Rust caller provides an app-owned directory on a local filesystem. Initialize
+without replacing an existing vault or backup. Updates authenticate the current snapshot,
+flush a temporary encrypted replacement, publish a copy of the previous encrypted snapshot,
+then replace the primary by rename in the same directory. A file lock serializes cooperating
+operations. Reads are bounded; normal unlock never silently falls back to the backup.
+Recovery is an explicit read of the previous encrypted snapshot, not automatic promotion.
+Tests cover reopen, incorrect passphrase, damaged primary, concurrent lock, and an
+interruption simulated before the final rename. Unpublished temporary files contain only
+ciphertext. The OS may leave such files behind after a crash.
+
+Files are flushed; Unix also flushes the parent directory. On Windows this does not promise
+metadata durability during abrupt power loss. A durability error after a rename means
+callers must reopen to learn the current state. This is not protection against file rollback
+by a local attacker, arbitrary caller paths, network filesystems, or loss of both copies.
+
 ## Before storing user data
 
 1. Implement access through a single trusted Rust state owner; keep KDF work off the UI thread
-   and bound concurrent calls. Use an app-owned directory, atomic writes with prior-file
-   recovery, and explicit migration/backup policy. Validate restore and simulate interrupted writes.
+   and bound concurrent calls. Set the private app-owned storage directory and an explicit
+   migration and recovery policy. Validate behavior under Windows filesystem faults.
 2. Define locking, safe input/reveal, and single-purpose local commands. Never hand out the
    complete decrypted vault to a WebView. Verify that pages, pop-ups and browser profiles
    cannot call these capabilities. Treat Windows Hello as separate opt-in local consent, not
