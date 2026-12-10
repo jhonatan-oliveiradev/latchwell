@@ -117,3 +117,6 @@ pub fn open(passphrase: &str, envelope: &[u8]) -> Result<OpenedVault, VaultError
 }
 
 pub mod store;
+
+mod session;
+pub use session::{SessionError, VaultGeneration, VaultSession};

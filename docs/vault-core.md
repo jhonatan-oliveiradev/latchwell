@@ -47,6 +47,21 @@ metadata durability during abrupt power loss. A durability error after a rename 
 callers must reopen to learn the current state. This is not protection against file rollback
 by a local attacker, arbitrary caller paths, network filesystems, or loss of both copies.
 
+## Native read-only session
+
+A trusted Rust owner can unlock the current snapshot or explicitly open the previous one.
+Any new unlock attempt discards the old session first, including on wrong passphrase.
+The snapshot is read-only and no master passphrase is retained. A payload is accessible
+only through a Rust callback while the session is open. Dropping or locking the session
+discards its owned plaintext buffer with best-effort zeroization; trusted callers must
+not copy, log or serialize the payload wholesale.
+
+The session has a fixed five-minute deadline from successful unlock, not reset by reads.
+It rejects a read at or after that deadline and removes the payload. This crate has no
+background timer: the eventual native state owner must also tick expiry when idle and
+lock on OS session lock, suspend, exit and other trust-boundary changes. No production
+desktop behavior is implied.
+
 ## Before storing user data
 
 1. Implement access through a single trusted Rust state owner; keep KDF work off the UI thread
