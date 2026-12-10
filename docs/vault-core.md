@@ -62,6 +62,21 @@ background timer: the eventual native state owner must also tick expiry when idl
 lock on OS session lock, suspend, exit and other trust-boundary changes. No production
 desktop behavior is implied.
 
+## Native lifecycle smoke (developer only)
+
+`cargo run --locked --release --manifest-path crates/vault-core/Cargo.toml --example native_lifecycle`
+runs a separate Rust executable, never the packaged Tauri app. It creates a fresh
+application-created directory under OS temp and seeds one encrypted fictional record.
+There is no command or field to pass a real vault, passphrase, or payload to the example.
+
+One native worker owns the session. The caller gets only a fixture verification result,
+never record bytes. The smoke checks initially locked, successful unlock, explicit lock,
+expiry while idle (with no incoming reads), shutdown from an open state, and directory
+cleanup after the worker stops. Its short deadline is only for the smoke. No user data,
+network, clipboard, screen access, browser integration, or WebView commands are involved.
+Interruption can leave a temporary directory containing only public synthetic fixture
+material; production desktop storage and OS lifecycle signals are still future work.
+
 ## Before storing user data
 
 1. Implement access through a single trusted Rust state owner; keep KDF work off the UI thread
