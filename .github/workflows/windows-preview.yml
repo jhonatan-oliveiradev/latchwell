@@ -33,6 +33,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           ./prompt-policy-tests.exe
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Test the offline vault core (not linked to the desktop)
+        run: cargo test --locked --release --manifest-path crates/vault-core/Cargo.toml -- --test-threads=1
       - name: Compile the native Tauri preview (no bundle)
         run: npm run desktop:check
 

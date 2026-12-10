@@ -17,13 +17,16 @@ Choose a fictional scenario and select **Run scenario**. A confirmed sign-in on 
     npm run build
     rustc --edition=2021 --test tests/prompt_policy.rs -o prompt-policy-tests.exe
     ./prompt-policy-tests.exe
+    cargo test --locked --release --manifest-path crates/vault-core/Cargo.toml -- --test-threads=1
     npm run desktop:check
 
 Run the generated policy test executable after compiling it. GitHub Actions runs these checks on Windows and assembles an unsigned NSIS installer for validation without publishing it.
 
+The [experimental vault core](docs/vault-core.md) is a standalone Rust crate tested with synthetic data. Neither the desktop preview nor browser pages can call it. The preview still cannot store real credentials.
+
 ## Languages
 
-English is always available; Portuguese (Brazil) and Spanish are loaded from local packages when selected. Windows can suggest the language on first launch, and the NSIS installer has a separate language selector. See [language behavior](docs/languages.md).
+English is always available; Portuguese and Spanish are loaded from local packages when selected. Windows can suggest the language on first launch, and the NSIS installer has a separate language selector. See [language behavior](docs/languages.md).
 
 ## Privacy boundary and design
 
