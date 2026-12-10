@@ -1,6 +1,6 @@
 # Language behavior
 
-- The app supports English (en), Brazilian Portuguese (pt-BR) and Spanish (es). English is bundled into the base JavaScript and is the fallback.
+- The app supports English (en), Brazilian Portuguese (pt-BR) and Spanish (es). The UI displays `Português` for pt-BR; reserve `Português de Portugal` for a future pt-PT translation. English is bundled into the base JavaScript and is the fallback.
 - The installed desktop app may call Win32 GetUserDefaultUILanguage to suggest a supported language on first launch. It sends only the mapped supported language or no suggestion to the app's local window. No region, username, or language information is transmitted over the network. A stored explicit choice takes precedence.
 - Language settings remain available any time. The app loads Portuguese or Spanish from app-local Vite chunks on first use. Only the explicit UI language preference is stored; no credential data is stored.
 - The NSIS installer is configured for English, Portuguese (Brazil), and Spanish. Tauri defaults to the Windows language when supported, otherwise English, and displays the language selector. Installer selection and the app preference are separate. The installer's labels do not decide which app assets to install.

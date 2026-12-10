@@ -1,6 +1,6 @@
 export const languageNames = {
   en: 'English',
-  'pt-BR': 'Português (Brasil)',
+  'pt-BR': 'Português',
   es: 'Español',
 } as const;
 

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { english, languageChoice, loadMessages, readLanguage, storeLanguage } from '../src/i18n.ts';
+import { english, languageNames, languageChoice, loadMessages, readLanguage, storeLanguage } from '../src/i18n.ts';
 
 test('has English, Brazilian Portuguese and Spanish with matching message keys', async () => {
   const keys = Object.keys(english).sort();
@@ -12,6 +12,10 @@ test('has English, Brazilian Portuguese and Spanish with matching message keys',
   assert.equal((await loadMessages('pt-BR')).saveTitle, 'Salvar este login?');
   assert.equal((await loadMessages('es')).updateTitle, '¿Actualizar la contraseña guardada?');
   assert.equal(english.updateTitle, 'Update saved password?');
+});
+
+test('uses Português as the display label while retaining the pt-BR locale', () => {
+  assert.equal(languageNames['pt-BR'], 'Português');
 });
 
 test('unsupported values are rejected rather than used as a translation path', () => {
