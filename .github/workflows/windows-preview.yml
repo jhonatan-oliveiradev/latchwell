@@ -1,0 +1,48 @@
+name: Windows preview
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Check React build and preview boundary
+        run: |
+          npm ci
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check the Rust suggestion policy
+        run: |
+          rustc --edition=2021 --test tests/prompt_policy.rs -o prompt-policy-tests.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./prompt-policy-tests.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Test the offline vault core (not linked to the desktop)
+        run: cargo test --locked --release --manifest-path crates/vault-core/Cargo.toml -- --test-threads=1
+      - name: Exercise the native-only synthetic vault lifecycle
+        run: cargo run --locked --release --manifest-path crates/vault-core/Cargo.toml --example native_lifecycle
+      - name: Compile the native Tauri preview (no bundle)
+        run: npm run desktop:check
+
+      - name: Validate the multilingual NSIS installer (no publish)
+        run: |
+          npm run desktop:installer-check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $setup = @(Get-ChildItem -Path 'src-tauri/target/debug/bundle/nsis' -Filter '*-setup.exe' -File)
+          if ($setup.Count -ne 1) { throw "Expected one NSIS installer, found $($setup.Count)." }
